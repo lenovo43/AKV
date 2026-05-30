@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Xerox Service</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <h1>🖨️ Online Xerox Service</h1>
+        <p>Upload • Print • Bind • Deliver</p>
+        <hr>
+
+        <!-- Upload Section -->
+        <div class="section-card">
+            <h2>📄 Upload Document</h2>
+            <input type="file" id="pdfFile" accept=".pdf,.doc,.docx,.ppt,.pptx,.jpg,.jpeg,.png">
+            <button onclick="uploadFile()">Upload File</button>
+            <p id="uploadStatus"></p>
+        </div>
+
+        <!-- Print Settings Section -->
+        <div class="section-card">
+            <h2>⚙️ Print Settings</h2>
+
+            <label>Print Type</label>
+            <select id="printType">
+                <option value="1">Black & White</option>
+                <option value="5">Color</option>
+            </select>
+
+            <label>Copies</label>
+            <input type="number" id="copies" value="1" min="1">
+
+            <label>Paper Size</label>
+            <select id="paperSize">
+                <option>A4</option>
+                <option>A3</option>
+            </select>
+
+            <label>Binding</label>
+            <select id="binding">
+                <option value="0">No Binding</option>
+                <option value="30">Spiral Binding</option>
+                <option value="50">Hard Binding</option>
+            </select>
+
+            <button onclick="calculatePrice()">Calculate Price</button>
+            <h3 id="price-display">Total ₹0</h3>
+        </div>
+
+        <!-- Customer Details Section -->
+        <div class="section-card">
+            <h2>👤 Customer Details</h2>
+            <input type="text" id="name" placeholder="Customer Name">
+            <input type="text" id="phone" placeholder="Phone Number">
+            <textarea id="address" placeholder="Delivery Address" rows="4"></textarea>
+            <button onclick="placeOrder()">Place Order</button>
+            <h3 id="order-status"></h3>
+        </div>
+
+        <!-- Track Order Section -->
+        <div class="section-card">
+            <h2>📦 Track Order</h2>
+            <input type="text" id="trackOrderId" placeholder="Enter Order ID">
+            <button onclick="trackOrder()">Track Order</button>
+            <div id="trackingResult"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
